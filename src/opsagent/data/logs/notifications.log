@@ -1,0 +1,5 @@
+2026-12-02T09:58:12Z INFO notifications req=n-5001 sms sent provider=sms-sim status=200
+2026-12-02T10:00:03Z WARN notifications req=n-5002 sms provider=sms-sim responded 429 rate limit exceeded, retrying
+2026-12-02T10:01:40Z ERROR notifications req=n-5003 sms provider=sms-sim responded 429 rate limit exceeded, giving up after 3 retries
+2026-12-02T10:05:00Z WARN notifications req=n-5004 retry queue depth 1200 messages
+2026-12-02T10:15:30Z INFO notifications req=n-5005 sms sent provider=sms-sim status=200

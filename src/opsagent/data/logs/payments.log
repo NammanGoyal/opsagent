@@ -1,0 +1,10 @@
+2026-11-29T18:05:12Z INFO payments req=p-1001 POST /v1/charges status=200 latency_ms=84
+2026-11-29T18:12:40Z WARN payments req=p-1002 db pool usage 18/20 connections in use
+2026-11-29T18:19:03Z WARN payments req=p-1003 db pool usage 20/20 connections in use
+2026-11-29T18:20:11Z ERROR payments req=p-1004 connection pool exhausted (max=20) waiting 5000ms for a connection
+2026-11-29T18:20:15Z ERROR payments req=p-1005 POST /v1/charges status=503 latency_ms=5012
+2026-11-29T18:21:47Z ERROR payments req=p-1006 connection pool exhausted (max=20) waiting 5000ms for a connection
+2026-11-29T18:22:30Z ERROR payments req=p-1007 POST /v1/refunds status=500 latency_ms=5004
+2026-11-29T18:24:02Z WARN payments req=p-1008 upstream gateway=card-network-sim slow response 2300ms
+2026-11-29T18:26:55Z ERROR payments req=p-1009 upstream timeout gateway=card-network-sim after 3000ms
+2026-11-29T18:30:00Z INFO payments req=p-1010 POST /v1/charges status=200 latency_ms=96

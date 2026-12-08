@@ -1,0 +1,6 @@
+2026-12-01T15:20:00Z WARN checkout req=c-3001 disk usage at 91% on /var/log
+2026-12-01T15:26:42Z WARN checkout req=c-3002 disk usage at 97% on /var/log
+2026-12-01T15:30:05Z ERROR checkout req=c-3003 No space left on device while writing /var/log/checkout/app.log
+2026-12-01T15:30:09Z ERROR checkout req=c-3004 POST /v1/cart status=500 latency_ms=120
+2026-12-01T15:31:17Z ERROR checkout req=c-3005 No space left on device while writing /tmp/session-cache
+2026-12-01T15:33:00Z INFO checkout req=c-3006 GET /v1/cart status=200 latency_ms=44

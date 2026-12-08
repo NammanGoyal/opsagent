@@ -1,0 +1,7 @@
+2026-11-27T08:55:01Z INFO auth req=a-2001 POST /oauth/token status=200 latency_ms=31
+2026-11-27T09:00:14Z ERROR auth req=a-2002 token refresh failed: invalid_grant (refresh token expired)
+2026-11-27T09:01:09Z ERROR auth req=a-2003 token refresh failed: invalid_grant (refresh token expired)
+2026-11-27T09:03:44Z WARN auth req=a-2004 jwks cache miss, refetching signing keys
+2026-11-27T09:05:20Z ERROR auth req=a-2005 token refresh failed: invalid_grant (refresh token expired)
+2026-11-27T09:10:00Z WARN auth req=a-2006 TLS certificate for auth-gw.internal expires in 6 days
+2026-11-27T09:12:31Z INFO auth req=a-2007 POST /login status=200 latency_ms=58
