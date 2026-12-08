@@ -94,7 +94,8 @@ def plan_steps(question: str) -> list[Step]:
     ))
     wants_logs = bool(re.search(r"\blogs?\b|log lines|\blogged\b", q))
     wants_runbook = bool(re.search(
-        r"runbook|playbook|how (do|should|can) (i|we)|how to|steps to|mitigat|remediat|\bfix\b|what should", q
+        r"runbook|playbook|how (do|should|can) (i|we)|how to|steps to|\bmitigate\b|mitigation|remediat|\bfix\b"
+        r"|what should", q
     ))
 
     steps: list[Step] = []

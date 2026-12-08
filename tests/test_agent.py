@@ -102,3 +102,9 @@ def test_offline_sql_filters_use_whitelisted_values_only():
     assert step.args([]) == {"query": "SELECT COUNT(*) AS n FROM incidents WHERE service = 'payments'"}
     step = plan_steps("how many incidents for billing")[0]
     assert step.args([]) == {"query": "SELECT COUNT(*) AS n FROM incidents"}
+
+
+def test_offline_status_word_mitigated_does_not_trigger_runbook():
+    # Regression: the runbook intent used to match the substring "mitigat" inside "mitigated".
+    assert [s.tool for s in plan_steps("List mitigated incidents")] == ["sql_query"]
+    assert [s.tool for s in plan_steps("How do we mitigate a disk full alert?")] == ["lookup_runbook"]

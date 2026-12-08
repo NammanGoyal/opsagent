@@ -1,12 +1,16 @@
-"""MCP server tests, using the SDK's in-process client (no subprocess, no network)."""
+"""MCP server tests: the SDK's in-process client, plus one real stdio subprocess."""
 
 from __future__ import annotations
 
 import json
+import os
+import sys
+from pathlib import Path
 
 import pytest
-from mcp import Client
+from mcp import Client, StdioServerParameters
 
+import opsagent
 from opsagent.mcp_server import build_mcp_server
 
 
@@ -56,15 +60,12 @@ async def test_runbook_lookup(server):
 
 async def test_stdio_entrypoint_end_to_end(settings):
     """Launch the real `python -m opsagent.mcp_server` process and talk to it over stdio."""
-    import os
-    import sys
-
-    from mcp import StdioServerParameters
-
+    src_dir = str(Path(opsagent.__file__).parents[1])  # works for editable and non-editable installs
     params = StdioServerParameters(
         command=sys.executable,
         args=["-m", "opsagent.mcp_server"],
-        env={**os.environ, "OPSAGENT_DB_PATH": str(settings.db_path)},
+        env={**os.environ, "OPSAGENT_DB_PATH": str(settings.db_path),
+             "PYTHONPATH": os.pathsep.join(filter(None, [src_dir, os.environ.get("PYTHONPATH")]))},
     )
     async with Client(params) as client:
         names = sorted(t.name for t in (await client.list_tools()).tools)

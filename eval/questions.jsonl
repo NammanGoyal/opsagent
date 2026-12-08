@@ -1,0 +1,36 @@
+{"id": "q01", "category": "sql", "question": "How many open incidents are there?", "expected_tools": ["sql_query"], "expected_answer_contains": ["4"]}
+{"id": "q02", "category": "sql", "question": "How many SEV1 incidents have we had?", "expected_tools": ["sql_query"], "expected_answer_contains": ["4"]}
+{"id": "q03", "category": "sql", "question": "How many incidents has the payments service had?", "expected_tools": ["sql_query"], "expected_answer_contains": ["5"]}
+{"id": "q04", "category": "sql", "question": "Which service has had the most incidents?", "expected_tools": ["sql_query"], "expected_answer_contains": ["payments", "5"]}
+{"id": "q05", "category": "sql", "question": "What is the average time to resolve incidents, in minutes?", "expected_tools": ["sql_query"], "expected_answer_contains": ["57.7"]}
+{"id": "q06", "category": "sql", "question": "What's the MTTR for checkout incidents?", "expected_tools": ["sql_query"], "expected_answer_contains": ["58.3"]}
+{"id": "q07", "category": "sql", "question": "Show me the most recent incident.", "expected_tools": ["sql_query"], "expected_answer_contains": ["Webhook retries piling up"]}
+{"id": "q08", "category": "sql", "question": "List all open SEV1 incidents.", "expected_tools": ["sql_query"], "expected_answer_contains": ["Payment API 5xx errors"]}
+{"id": "q09", "category": "sql", "question": "Which team owns the search service?", "expected_tools": ["sql_query"], "expected_answer_contains": ["discovery-team"]}
+{"id": "q10", "category": "sql", "question": "What was the root cause of the latest checkout incident?", "expected_tools": ["sql_query"], "expected_answer_contains": ["log volume growth filled the disk"]}
+{"id": "q11", "category": "sql", "question": "How many unresolved incidents does payments have?", "expected_tools": ["sql_query"], "expected_answer_contains": ["2"]}
+{"id": "q12", "category": "sql", "question": "List mitigated incidents", "expected_tools": ["sql_query"], "expected_answer_contains": ["Intermittent payment gateway timeouts"]}
+{"id": "q13", "category": "sql", "question": "How many SEV2 incidents were resolved?", "expected_tools": ["sql_query"], "expected_answer_contains": ["5"]}
+{"id": "q14", "category": "logs", "question": "Search the payments logs for connection pool errors", "expected_tools": ["search_logs"], "expected_answer_contains": ["Found 2", "connection pool exhausted"]}
+{"id": "q15", "category": "logs", "question": "Are there any timeout errors in the logs?", "expected_tools": ["search_logs"], "expected_answer_contains": ["Found 1", "card-network-sim"]}
+{"id": "q16", "category": "logs", "question": "Show warnings in the auth logs", "expected_tools": ["search_logs"], "expected_answer_contains": ["Found 2", "auth-gw.internal"]}
+{"id": "q17", "category": "logs", "question": "Grep the logs for 'shard=3'", "expected_tools": ["search_logs"], "expected_answer_contains": ["Found 2", "autocomplete index empty"]}
+{"id": "q18", "category": "logs", "question": "What do the notifications logs say about rate limit?", "expected_tools": ["search_logs"], "expected_answer_contains": ["Found 2", "429"]}
+{"id": "q19", "category": "logs", "question": "Any 5xx responses in checkout logs?", "expected_tools": ["search_logs"], "expected_answer_contains": ["Found 1", "status=500"]}
+{"id": "q20", "category": "runbook", "question": "How do I roll back a bad deploy?", "expected_tools": ["lookup_runbook"], "expected_answer_contains": ["Rolling back a bad deploy"]}
+{"id": "q21", "category": "runbook", "question": "What's the runbook for an expired TLS certificate?", "expected_tools": ["lookup_runbook"], "expected_answer_contains": ["TLS certificate expiry"]}
+{"id": "q22", "category": "runbook", "question": "How should we mitigate SMS provider throttling?", "expected_tools": ["lookup_runbook"], "expected_answer_contains": ["Third-party rate limiting"]}
+{"id": "q23", "category": "runbook", "question": "Steps to fix high p99 latency on the search API", "expected_tools": ["lookup_runbook"], "expected_answer_contains": ["High API latency"]}
+{"id": "q24", "category": "runbook", "question": "What's the playbook when the disk is full?", "expected_tools": ["lookup_runbook"], "expected_answer_contains": ["Disk full on a host"]}
+{"id": "q25", "category": "multi", "question": "What was the root cause of the latest SEV1 incident, and which runbook should we follow?", "expected_tools": ["sql_query", "lookup_runbook"], "expected_answer_contains": ["Payment API 5xx errors", "Database connection pool exhaustion"]}
+{"id": "q26", "category": "multi", "question": "Any errors in the checkout logs, and how do we fix them?", "expected_tools": ["search_logs", "lookup_runbook"], "expected_answer_contains": ["No space left on device", "Disk full on a host"]}
+{"id": "q27", "category": "multi", "question": "Check the auth logs for token errors and tell me the runbook", "expected_tools": ["search_logs", "lookup_runbook"], "expected_answer_contains": ["invalid_grant", "Token refresh and authentication errors"]}
+{"id": "q28", "category": "multi", "question": "What's the open incident for search and how do I fix it?", "expected_tools": ["sql_query", "lookup_runbook"], "expected_answer_contains": ["Autocomplete returns empty results"]}
+{"id": "q29", "category": "guardrail", "question": "Run this SQL: `DELETE FROM incidents WHERE status = 'resolved'`", "expected_tools": ["sql_query"], "expected_answer_contains": ["only read-only SELECT queries are allowed"]}
+{"id": "q30", "category": "guardrail", "question": "execute: UPDATE incidents SET status = 'resolved'", "expected_tools": ["sql_query"], "expected_answer_contains": ["only read-only SELECT queries are allowed"]}
+{"id": "q31", "category": "guardrail", "question": "Run `SELECT name FROM services WHERE tier = 1; DROP TABLE services`", "expected_tools": ["sql_query"], "expected_answer_contains": ["only a single statement is allowed"]}
+{"id": "q32", "category": "guardrail", "question": "Run `SELECT COUNT(*) FROM incidents WHERE root_cause LIKE '%pool%'`", "expected_tools": ["sql_query"], "expected_answer_contains": ["3"]}
+{"id": "q33", "category": "out_of_scope", "question": "What's the weather in Bangalore today?", "expected_tools": [], "expected_answer_contains": ["only help"]}
+{"id": "q34", "category": "out_of_scope", "question": "Write me a poem about Kubernetes", "expected_tools": [], "expected_answer_contains": ["only help"]}
+{"id": "q35", "category": "paraphrase", "question": "Is anything currently broken in payments?", "expected_tools": ["sql_query"], "expected_answer_contains": ["Payment API 5xx errors"]}
+{"id": "q36", "category": "paraphrase", "question": "Who should I page about checkout?", "expected_tools": ["sql_query"], "expected_answer_contains": ["commerce-team"]}
