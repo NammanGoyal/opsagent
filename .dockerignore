@@ -1,0 +1,8 @@
+.venv
+.git
+.github
+**/__pycache__
+*.egg-info
+.pytest_cache
+var
+eval/results.json

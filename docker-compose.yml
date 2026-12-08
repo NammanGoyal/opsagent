@@ -1,0 +1,21 @@
+# API on :8000 and MCP (Streamable HTTP at /mcp) on :8001, both offline by default.
+# To use a real model, e.g. Ollama on the host:
+#   OPSAGENT_LLM_PROVIDER=openai OPENAI_MODEL=llama3.1 docker compose up --build
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment: &llm-env
+      OPSAGENT_LLM_PROVIDER: ${OPSAGENT_LLM_PROVIDER:-offline}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-http://host.docker.internal:11434/v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-llama3.1}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+  mcp:
+    build: .
+    command: ["opsagent-mcp", "--http", "--host", "0.0.0.0", "--port", "8001"]
+    ports: ["8001:8001"]
+    environment: *llm-env
+    healthcheck:
+      disable: true
